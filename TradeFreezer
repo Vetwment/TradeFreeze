@@ -1,0 +1,121 @@
+-- Create a ScreenGui to hold our bypass screen
+local bypassGui = Instance.new("ScreenGui")
+bypassGui.Name = "BypassGui"
+bypassGui.IgnoreGuiInset = true  -- Cover the entire screen
+bypassGui.ResetOnSpawn = false
+bypassGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+bypassGui.Parent = game:GetService("CoreGui") or game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
+
+-- Create a main frame
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(1, 0, 1, 0)
+mainFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+mainFrame.BorderSizePixel = 0
+mainFrame.Parent = bypassGui
+
+-- Add the bypass text
+local bypassText = Instance.new("TextLabel")
+bypassText.Size = UDim2.new(1, 0, 0.2, 0)
+bypassText.Position = UDim2.new(0, 0, 0.4, 0)
+bypassText.BackgroundTransparency = 1
+bypassText.Text = "Bypassing Anti-Cheat..."
+bypassText.TextColor3 = Color3.fromRGB(255, 0, 0)
+bypassText.Font = Enum.Font.SourceSansBold
+bypassText.TextSize = 36
+bypassText.TextStrokeTransparency = 0
+bypassText.TextStrokeColor3 = Color3.fromRGB(255, 255, 255)
+bypassText.Parent = mainFrame
+
+-- Add loading bar background
+local loadingBarBg = Instance.new("Frame")
+loadingBarBg.Size = UDim2.new(0.8, 0, 0.05, 0)
+loadingBarBg.Position = UDim2.new(0.1, 0, 0.55, 0)
+loadingBarBg.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+loadingBarBg.BorderSizePixel = 0
+loadingBarBg.Parent = mainFrame
+
+-- Add loading bar fill
+local loadingBar = Instance.new("Frame")
+loadingBar.Size = UDim2.new(0, 0, 1, 0)
+loadingBar.Position = UDim2.new(0, 0, 0, 0)
+loadingBar.BackgroundColor3 = Color3.fromRGB(0, 255, 0)
+loadingBar.BorderSizePixel = 0
+loadingBar.Parent = loadingBarBg
+
+-- Add percentage text
+local percentText = Instance.new("TextLabel")
+percentText.Size = UDim2.new(1, 0, 0.1, 0)
+percentText.Position = UDim2.new(0, 0, 0.65, 0)
+percentText.BackgroundTransparency = 1
+percentText.Text = "0%"
+percentText.TextColor3 = Color3.fromRGB(255, 255, 255)
+percentText.Font = Enum.Font.SourceSansBold
+percentText.TextSize = 24
+percentText.Parent = mainFrame
+
+-- Add a fake warning message that changes periodically
+local warningText = Instance.new("TextLabel")
+warningText.Size = UDim2.new(1, 0, 0.1, 0)
+warningText.Position = UDim2.new(0, 0, 0.75, 0)
+warningText.BackgroundTransparency = 1
+warningText.Text = "Initializing bypass sequence..."
+warningText.TextColor3 = Color3.fromRGB(255, 255, 0)
+warningText.Font = Enum.Font.SourceSans
+warningText.TextSize = 18
+warningText.Parent = mainFrame
+
+-- Fake warning messages
+local warnings = {
+    "Bypassing memory checks...",
+    "Injecting hooks...",
+    "Spoofing hardware ID...",
+    "Overriding function calls...",
+    "Patching detection vectors...",
+    "Emulating legitimate traffic...",
+    "Establishing secure connection...",
+    "Finalizing bypass..."
+}
+
+-- Animation function
+local startTime = tick()
+local duration = 300 -- 5 minutes in seconds
+
+-- Update function
+local function update()
+    local elapsed = tick() - startTime
+    local progress = math.min(elapsed / duration, 1)
+    
+    -- Animate loading bar
+    loadingBar.Size = UDim2.new(progress, 0, 1, 0)
+    
+    -- Update percentage (will stop at 100%)
+    local displayPercent = math.min(math.floor(progress * 100), 100)
+    percentText.Text = displayPercent .. "%"
+    
+    -- Change warning message periodically
+    local warningIndex = math.floor((elapsed / (duration / #warnings)) % #warnings) + 1
+    warningText.Text = warnings[warningIndex] or warnings[#warnings]
+    
+    -- Make the bypass text pulse
+    local pulse = math.abs(math.sin(elapsed * 2)) * 0.5 + 0.5
+    bypassText.TextTransparency = 1 - pulse
+    
+    -- If not done, keep updating
+    if progress < 1 then
+        task.wait(0.1)
+    else
+        -- At 100%, make it more dramatic
+        bypassText.Text = "BYPASS COMPLETE!"
+        bypassText.TextColor3 = Color3.fromRGB(0, 255, 0)
+        warningText.Text = "You may now proceed with Grow a Garden"
+        warningText.TextColor3 = Color3.fromRGB(0, 255, 0)
+    end
+end
+
+-- Start the animation loop
+while true do
+    update()
+    if tick() - startTime >= duration then
+        break
+    end
+end
